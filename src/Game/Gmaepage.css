@@ -1,0 +1,234 @@
+/* --- Global Dashboard Look --- */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #e96d07; /* Deep Midnight Blue - No more white sides! */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+.game-container {
+  text-align: center;
+  padding: 35px 25px;
+  width: 100%;
+  max-width: 420px; 
+  background: #1e293b; 
+  color: #e2e8f0;
+  border-radius: 32px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  margin: 20px;
+}
+
+/* --- Headings --- */
+h1 {
+  font-size: 28px;
+  background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 25px;
+  filter: drop-shadow(0 0 8px rgba(0, 210, 255, 0.2));
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 14px;
+  color: #63b3ed;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+
+/* --- Exit Button --- */
+.exit-btn {
+  margin-bottom: 20px;
+  padding: 8px 18px;
+  border-radius: 12px;
+  border: 1px solid #ff6b6b;
+  background: rgba(255, 107, 107, 0.1);
+  color: #ff6b6b;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.exit-btn:hover {
+  background: #ff6b6b;
+  color: white;
+  box-shadow: 0 0 15px rgba(255, 107, 107, 0.4);
+}
+
+/* --- Mahjong Tile (Fixed Size & Shape) --- */
+.current-hand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+  perspective: 1000px;
+}
+
+.tile-card {
+  padding: 20px;
+  width: 130px; /* Fixed width */
+  height: 190px; /* Fixed height for proper tile look */
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ffffff, #e6e9ef);
+  box-shadow: 
+    0 12px 24px rgba(0,0,0,0.4), 
+    inset 0 -6px 0 rgba(0,0,0,0.1); 
+  border: 4px solid #334155;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  animation: cardFlip 3.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.tile-symbol {
+  font-size: 85px;
+  color: #1a202c;
+  line-height: 1;
+}
+
+.tile-name {
+  font-size: 11px;
+  font-weight: bold;
+  color: #718096;
+  text-transform: uppercase;
+}
+
+.tile-value {
+  font-size: 32px;
+  font-weight: 900;
+  color: #2c5282;
+}
+
+@keyframes cardFlip {
+  from { transform: rotateY(90deg) scale(0.8); opacity: 0; }
+  to { transform: rotateY(0) scale(1); opacity: 1; }
+}
+
+/* --- Betting Buttons --- */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.bet-button {
+  flex: 1;
+  padding: 16px;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: #fff;
+}
+
+.bet-button.higher {
+  background: #2ecc71;
+  box-shadow: 0 6px 0 #219150;
+}
+
+.bet-button.lower {
+  background: #e74c3c;
+  box-shadow: 0 6px 0 #ad3a2d;
+}
+
+.bet-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 transparent;
+}
+
+/* --- Score & Message --- */
+.score-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  background: rgba(15, 23, 42, 0.6);
+  padding: 15px;
+  border-radius: 20px;
+  margin: 20px 0;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.score {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ecc94b; /* Gold Score */
+}
+
+.message { font-size: 16px; font-weight: bold; }
+.message.win { color: #48bb78; }
+.message.lose { color: #f56565; }
+
+/* --- History Section --- */
+.history-row {
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+  padding: 15px;
+  background: #0f172a;
+  border-radius: 15px;
+  margin-top: 10px;
+  scrollbar-width: none;
+}
+
+.history-tile {
+  background: #2d3748;
+  color: #cbd5e0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+
+.piles {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.draw-pile, .discard-pile {
+  flex: 1;
+  font-size: 18px; 
+  font-weight: 800;
+  padding: 15px 10px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.2s;
+}
+
+.draw-pile {
+  color: #38bdf8; /* Bright Blue */
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.discard-pile {
+  color: #fbbf24; /* Golden Yellow */
+  background: rgba(251, 191, 36, 0.15);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+/* Hover effect for interaction */
+.draw-pile:hover, .discard-pile:hover {
+  transform: translateY(-5px);
+}
