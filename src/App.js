@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import LandingPage from "../src/Pages/Landingpage";
-import GamePage from "../src/Game/GamePage";
+import LandingPage from "./Pages/Landingpage";
+import GamePage from "./Game/GamePage";
 
 function App() {
   const [screen, setScreen] = useState("landing");
